@@ -94,33 +94,12 @@ ALGORITHMS_INFO = {
         'space_complexity': 'O(V)',
         'description': 'Explores graph by going deep first, backtracking when no unvisited neighbors.'
     },
-    'dijkstra': {
-        'name': 'Dijkstra Shortest Path',
-        'category': 'graph',
-        'time_complexity': 'O((V + E) log V)',
-        'space_complexity': 'O(V)',
-        'description': 'Finds shortest path between nodes using greedy approach with priority queue.'
-    },
     'cycle_detection': {
         'name': 'Cycle Detection (DFS)',
         'category': 'graph',
         'time_complexity': 'O(V + E)',
         'space_complexity': 'O(V)',
         'description': "Detects cycles in a directed graph using DFS recursion stack."
-    },
-    'kruskal': {
-        'name': 'Kruskal MST',
-        'category': 'graph',
-        'time_complexity': 'O(E log E)',
-        'space_complexity': 'O(V + E)',
-        'description': 'Finds minimum spanning tree using greedy approach, sorting edges by weight.'
-    },
-    'prim': {
-        'name': 'Prim MST',
-        'category': 'graph',
-        'time_complexity': 'O((V + E) log V)',
-        'space_complexity': 'O(V)',
-        'description': 'Finds minimum spanning tree starting from a vertex, growing the tree.'
     }
 }
 
@@ -307,22 +286,6 @@ def run_algorithm():
             if not nodes_s or not edges_s or start_s is None:
                 return jsonify({'error': 'Nodes, edges, and start node required', 'hint': 'send nodes:[...], edges:[[src,dst,weight],...], start: "A"', 'received': data}), 400
             states = ExtendedGraphAlgorithms.dfs(nodes_s, edges_s, start_s)
-        elif algorithm == 'dijkstra':
-            nodes_raw = data.get('nodes') or data.get('graph_nodes') or data.get('node_list')
-            edges_raw = data.get('edges') or data.get('graph_edges') or data.get('edge_list')
-            start_raw = data.get('start') or data.get('source') or data.get('root')
-            if (not nodes_raw or not edges_raw) and input_data is not None:
-                try:
-                    nodes_raw = [str(x) for x in input_data]
-                    edges_raw = [[nodes_raw[i], nodes_raw[i+1], 1] for i in range(len(nodes_raw)-1)]
-                    if start_raw is None and nodes_raw:
-                        start_raw = nodes_raw[0]
-                except Exception:
-                    pass
-            nodes_s, edges_s, start_s = _normalize_graph_inputs(nodes_raw, edges_raw, start_raw)
-            if not nodes_s or not edges_s or start_s is None:
-                return jsonify({'error': 'Nodes, edges, and start node required', 'hint': 'send nodes:[...], edges:[[src,dst,weight],...], start: "A"', 'received': data}), 400
-            states = ExtendedGraphAlgorithms.dijkstra(nodes_s, edges_s, start_s)
         elif algorithm == 'cycle_detection':
             nodes_raw = data.get('nodes') or data.get('graph_nodes')
             edges_raw = data.get('edges') or data.get('graph_edges')
@@ -330,21 +293,6 @@ def run_algorithm():
             if not nodes_s or not edges_s:
                 return jsonify({'error': 'Nodes and edges required for cycle detection'}), 400
             states = ExtendedGraphAlgorithms.dfs_cycle_detection(nodes_s, edges_s)
-        elif algorithm == 'kruskal':
-            nodes_raw = data.get('nodes') or data.get('graph_nodes')
-            edges_raw = data.get('edges') or data.get('graph_edges')
-            nodes_s, edges_s, _ = _normalize_graph_inputs(nodes_raw, edges_raw, None)
-            if not nodes_s or not edges_s:
-                return jsonify({'error': 'Nodes and edges required for Kruskal\'s algorithm'}), 400
-            states = ExtendedGraphAlgorithms.kruskal(nodes_s, edges_s)
-        elif algorithm == 'prim':
-            nodes_raw = data.get('nodes') or data.get('graph_nodes')
-            edges_raw = data.get('edges') or data.get('graph_edges')
-            start_raw = data.get('start') or data.get('source') or data.get('root')
-            nodes_s, edges_s, start_s = _normalize_graph_inputs(nodes_raw, edges_raw, start_raw)
-            if not nodes_s or not edges_s or start_s is None:
-                return jsonify({'error': 'Nodes, edges, and start node required for Prim\'s algorithm', 'hint': 'send nodes:[...], edges:[[src,dst,weight],...], start: "A"', 'received': data}), 400
-            states = ExtendedGraphAlgorithms.prim(nodes_s, edges_s, start_s)
 
         else:
             return jsonify({'error': 'Unknown algorithm', 'received': data}), 400

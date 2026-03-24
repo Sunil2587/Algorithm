@@ -14,7 +14,7 @@ export const InputForm = ({ onSubmit, algorithmType }) => {
     try {
       setError('');
 
-      const isGraph = ['bfs', 'dfs', 'dijkstra', 'cycle_detection'].includes(algorithmType);
+      const isGraph = ['bfs', 'dfs', 'cycle_detection'].includes(algorithmType);
 
       if (isGraph) {
         // Parse graph inputs
@@ -78,7 +78,7 @@ export const InputForm = ({ onSubmit, algorithmType }) => {
       </h3>
 
       <div className="grid grid-cols-1 gap-4">
-        {['bfs', 'dfs', 'dijkstra', 'cycle_detection'].includes(algorithmType) ? (
+        {['bfs', 'dfs', 'cycle_detection'].includes(algorithmType) ? (
           <>
             <div>
               <label className="block text-gray-400 font-medium mb-2 text-sm">Nodes (comma separated)</label>

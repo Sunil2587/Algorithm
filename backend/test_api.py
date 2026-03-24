@@ -22,19 +22,3 @@ with app.test_client() as client:
         print('first state example:', json.dumps(states[0], indent=2) if states else 'no states')
     except Exception as e:
         print('failed to get bubble_sort response JSON:', e, r2.get_data(as_text=True))
-
-    print('\nPOST /api/run-algorithm (dijkstra sample)')
-    nodes = ['A','B','C']
-    edges = [('A','B',1), ('B','C',2), ('A','C',4)]
-    r3 = client.post('/api/run-algorithm', json={'algorithm':'dijkstra','nodes':nodes,'edges':edges,'start':'A'})
-    print('status:', r3.status_code)
-    try:
-        d3 = r3.get_json()
-        if r3.status_code == 200:
-            print('total_steps:', d3.get('total_steps'))
-            states = d3.get('states', [])
-            print('sample state (last):', json.dumps(states[-1], indent=2) if states else 'no states')
-        else:
-            print('error response:', json.dumps(d3, indent=2))
-    except Exception as e:
-        print('failed to get dijkstra response JSON:', e, r3.get_data(as_text=True))

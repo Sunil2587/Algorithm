@@ -192,37 +192,6 @@ class DSAQuizzes:
         }
     ]
 
-    DIJKSTRA_QUIZ = [
-        {
-            "id": "dij_1",
-            "question": "What does Dijkstra find?",
-            "options": ["Longest path", "Shortest path", "Cycle", "Connected components"],
-            "correct": 1,
-            "explanation": "Dijkstra finds the shortest path from source to all vertices"
-        },
-        {
-            "id": "dij_2",
-            "question": "Can Dijkstra handle negative weights?",
-            "options": ["Yes", "No", "Sometimes", "Only for cycles"],
-            "correct": 1,
-            "explanation": "Dijkstra CANNOT handle negative weights (use Bellman-Ford instead)"
-        },
-        {
-            "id": "dij_3",
-            "question": "Time complexity of Dijkstra with min-heap?",
-            "options": ["O(V + E)", "O(V log V + E)", "O(V²)", "O(E²)"],
-            "correct": 1,
-            "explanation": "With min-heap: O(V log V + E log V) ≈ O((V + E) log V)"
-        },
-        {
-            "id": "dij_4",
-            "question": "Dijkstra uses which data structure?",
-            "options": ["Stack", "Queue", "Priority Queue", "Hash Map"],
-            "correct": 2,
-            "explanation": "Dijkstra uses a Priority Queue (min-heap) to always process nearest unvisited vertex"
-        }
-    ]
-
     CONCEPT_QUIZ = [
         {
             "id": "con_1",
@@ -264,7 +233,6 @@ class DSAQuizzes:
             'binary_search': cls.BINARY_SEARCH_QUIZ,
             'bfs': cls.BFS_QUIZ,
             'dfs': cls.DFS_QUIZ,
-            'dijkstra': cls.DIJKSTRA_QUIZ,
             'concepts': cls.CONCEPT_QUIZ
         }
         return quizzes.get(algorithm_id, [])
@@ -326,12 +294,11 @@ class LearningPath:
             {'title': 'Efficient Sorting', 'algorithms': ['merge_sort', 'quick_sort']},
             {'title': 'Searching', 'algorithms': ['linear_search', 'binary_search']},
             {'title': 'Graph Basics', 'algorithms': ['bfs', 'dfs']},
-            {'title': 'Shortest Paths', 'algorithms': ['dijkstra']},
         ],
         'intermediate': [
             {'title': 'Advanced Sorting', 'algorithms': ['heap_sort', 'quick_sort']},
             {'title': 'Search Techniques', 'algorithms': ['binary_search', 'ternary_search', 'two_pointer_search']},
-            {'title': 'Graph Traversal', 'algorithms': ['bfs', 'dfs', 'dijkstra']},
+            {'title': 'Graph Traversal', 'algorithms': ['bfs', 'dfs']},
             {'title': 'Pattern Recognition', 'algorithms': ['kmp', 'rabin_karp']},
         ],
         'advanced': [
@@ -361,4 +328,3 @@ class LearningPath:
                     }
 
         return {'message': 'Congratulations! You have completed this learning path!'}
-

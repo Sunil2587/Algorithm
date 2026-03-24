@@ -127,15 +127,6 @@ ALGORITHMS_INFO = {
         'difficulty': 'Medium',
         'use_cases': ['Cycle detection', 'Topological sort', 'Connected components']
     },
-    'dijkstra': {
-        'name': 'Dijkstra Shortest Path',
-        'category': 'graph',
-        'time_complexity': 'O((V + E) log V)',
-        'space_complexity': 'O(V)',
-        'description': 'Finds shortest path between nodes using greedy approach with priority queue.',
-        'difficulty': 'Hard',
-        'use_cases': ['GPS navigation', 'Network routing', 'Weighted graphs']
-    },
     'cycle_detection': {
         'name': 'Cycle Detection (DFS)',
         'category': 'graph',
@@ -242,12 +233,6 @@ def run_algorithm():
                 return jsonify({'error': 'Graph nodes and edges required'}), 400
             start_node = graph_nodes[0] if graph_nodes else 'A'
             states = ExtendedGraphAlgorithms.dfs(graph_nodes, graph_edges, start_node)
-
-        elif algorithm == 'dijkstra':
-            if not graph_nodes or not graph_edges:
-                return jsonify({'error': 'Graph nodes and edges required'}), 400
-            start_node = graph_nodes[0] if graph_nodes else 'A'
-            states = ExtendedGraphAlgorithms.dijkstra(graph_nodes, graph_edges, start_node)
 
         elif algorithm == 'cycle_detection':
             if not graph_nodes or not graph_edges:

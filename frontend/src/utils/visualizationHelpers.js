@@ -166,17 +166,6 @@ export const getComplexityInfo = (algorithmId) => {
       pros: 'Less memory, detects cycles',
       cons: 'May not find shortest path',
       use: 'Topological sort, cycle detection'
-    },
-    dijkstra: {
-      name: 'Dijkstra Shortest Path',
-      timeAvg: 'O((V + E) log V)',
-      timeWorst: 'O((V + E) log V)',
-      timeBest: 'O((V + E) log V)',
-      space: 'O(V)',
-      description: 'Greedy algorithm finding shortest path from source to all vertices.',
-      pros: 'Optimal for weighted graphs with non-negative weights',
-      cons: 'Cannot handle negative weights',
-      use: 'GPS navigation, network routing'
     }
   };
 
@@ -194,4 +183,3 @@ export const getAnimationDuration = (action) => {
   };
   return durations[action] || 300;
 };
-

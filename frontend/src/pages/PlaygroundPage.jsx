@@ -43,7 +43,7 @@ export const PlaygroundPage = () => {
       setLoading(true);
 
       const request = { algorithm: selectedAlgorithm };
-      const isGraph = ['bfs', 'dfs', 'dijkstra', 'cycle_detection'].includes(selectedAlgorithm);
+      const isGraph = ['bfs', 'dfs', 'cycle_detection'].includes(selectedAlgorithm);
 
       if (isGraph) {
         if (input.nodes && input.edges) {

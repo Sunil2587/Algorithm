@@ -124,14 +124,6 @@ const mockAlgorithms = {
     space_complexity: 'O(V)',
     difficulty: 'Medium'
   },
-  dijkstra: {
-    name: 'Dijkstra Shortest Path',
-    category: 'graph',
-    description: 'Finds shortest path from source to all vertices using greedy approach with priority queue.',
-    time_complexity: 'O((V+E) log V)',
-    space_complexity: 'O(V)',
-    difficulty: 'Hard'
-  },
   cycle_detection: {
     name: 'Cycle Detection',
     category: 'graph',
@@ -139,22 +131,6 @@ const mockAlgorithms = {
     time_complexity: 'O(V+E)',
     space_complexity: 'O(V)',
     difficulty: 'Medium'
-  },
-  kruskal: {
-    name: 'Kruskal MST',
-    category: 'graph',
-    description: 'Finds minimum spanning tree using greedy approach, sorting edges by weight.',
-    time_complexity: 'O(E log E)',
-    space_complexity: 'O(V + E)',
-    difficulty: 'Hard'
-  },
-  prim: {
-    name: 'Prim MST',
-    category: 'graph',
-    description: 'Finds minimum spanning tree starting from a vertex, growing the tree.',
-    time_complexity: 'O((V + E) log V)',
-    space_complexity: 'O(V)',
-    difficulty: 'Hard'
   }
 };
 

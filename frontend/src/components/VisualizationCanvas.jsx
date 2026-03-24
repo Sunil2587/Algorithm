@@ -42,7 +42,7 @@ export const VisualizationCanvas = ({ state, type = 'sorting', graphData }) => {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    if (type === 'sorting' && state.array) {
+    if ((type === 'sorting' || type === 'searching') && state.array) {
       drawSortingVisualization(ctx, state, canvas);
     } else if (type === 'graph' && graphData) {
       drawGraphVisualization(ctx, state, canvas, graphData);
