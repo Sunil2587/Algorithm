@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// Normalize Vite environment variable; ensure a full origin and append /api
+const rawBase = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const normalizedBase = rawBase.replace(/\/+$/g, ''); // trim trailing slashes
+const API_BASE_URL = normalizedBase.endsWith('/api') ? normalizedBase : `${normalizedBase}/api`;
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -9,6 +12,16 @@ const apiClient = axios.create({
     'Content-Type': 'application/json'
   }
 });
+
+// Lightweight health check
+export const checkBackendHealth = async () => {
+  try {
+    const res = await apiClient.get('/health');
+    return res.status === 200;
+  } catch (err) {
+    return false;
+  }
+};
 
 // Mock algorithm definitions used when backend is unavailable
 const mockAlgorithms = {
@@ -94,7 +107,7 @@ const mockAlgorithms = {
     space_complexity: 'O(1)',
     difficulty: 'Medium'
   },
-  // GRAPH (4)
+  // GRAPH (6)
   bfs: {
     name: 'Breadth-First Search',
     category: 'graph',
@@ -126,6 +139,22 @@ const mockAlgorithms = {
     time_complexity: 'O(V+E)',
     space_complexity: 'O(V)',
     difficulty: 'Medium'
+  },
+  kruskal: {
+    name: 'Kruskal MST',
+    category: 'graph',
+    description: 'Finds minimum spanning tree using greedy approach, sorting edges by weight.',
+    time_complexity: 'O(E log E)',
+    space_complexity: 'O(V + E)',
+    difficulty: 'Hard'
+  },
+  prim: {
+    name: 'Prim MST',
+    category: 'graph',
+    description: 'Finds minimum spanning tree starting from a vertex, growing the tree.',
+    time_complexity: 'O((V + E) log V)',
+    space_complexity: 'O(V)',
+    difficulty: 'Hard'
   }
 };
 

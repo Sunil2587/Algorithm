@@ -17,6 +17,7 @@ export const PlaygroundPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showTutorial, setShowTutorial] = useState(false);
+  const [graphData, setGraphData] = useState(null);
   const { setStates, states, currentStep, isPlaying, speed, nextStep } = useExecutionStore();
   const { algorithms } = useAlgorithmStore();
 
@@ -41,16 +42,46 @@ export const PlaygroundPage = () => {
       setError('');
       setLoading(true);
 
-      const request = {
-        algorithm: selectedAlgorithm,
-        input_data: input.array,
-        target: input.target
-      };
+      const request = { algorithm: selectedAlgorithm };
+      const isGraph = ['bfs', 'dfs', 'dijkstra', 'cycle_detection'].includes(selectedAlgorithm);
+
+      if (isGraph) {
+        if (input.nodes && input.edges) {
+          request.nodes = input.nodes;
+          request.edges = input.edges;
+          if (input.start) request.start = input.start;
+        } else if (Array.isArray(input.array) && input.array.length > 0) {
+          const nodes = input.array.map((v) => String(v));
+          const edges = [];
+          for (let i = 0; i < nodes.length - 1; i++) edges.push([nodes[i], nodes[i + 1], 1]);
+          request.nodes = nodes;
+          request.edges = edges;
+          request.start = nodes[0];
+        } else {
+          if (input.nodes) request.nodes = input.nodes;
+          if (input.edges) request.edges = input.edges;
+          if (input.start) request.start = input.start;
+        }
+      } else {
+        request.input_data = input.array;
+        if (input.target !== undefined) request.target = input.target;
+      }
 
       const data = await algorithmService.runAlgorithm(request);
-      setStates(data.states);
+
+      // Update states in store
+      setStates(data.states || []);
+
+      // Update graph data for visualization
+      if (isGraph) {
+        const nodes = data.nodes || request.nodes || null;
+        const edges = data.edges || request.edges || null;
+        setGraphData(nodes || edges ? { nodes, edges } : null);
+      } else {
+        setGraphData(null);
+      }
     } catch (err) {
-      setError('Error running algorithm: ' + err.message);
+      setError('Error running algorithm: ' + (err?.message || err));
     } finally {
       setLoading(false);
     }
@@ -174,7 +205,7 @@ export const PlaygroundPage = () => {
                     <div className="flex-1 bg-[#0a0b10] rounded-2xl border border-white/5 overflow-hidden relative">
                       {states.length > 0 ? (
                         <div className="absolute inset-0 p-4 overflow-auto">
-                          <VisualizationCanvas state={states[currentStep]} type={selectedAlgorithm?.includes('sort') ? 'sorting' : selectedAlgorithm?.includes('search') ? 'searching' : 'graph'} />
+                          <VisualizationCanvas state={states[currentStep]} type={selectedAlgorithm?.includes('sort') ? 'sorting' : selectedAlgorithm?.includes('search') ? 'searching' : 'graph'} graphData={graphData} />
                         </div>
                       ) : (
                         <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-500">
@@ -205,4 +236,3 @@ export const PlaygroundPage = () => {
     </div>
   );
 };
-

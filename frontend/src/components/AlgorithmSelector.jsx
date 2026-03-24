@@ -1,15 +1,18 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAlgorithmStore } from '../store/algorithmStore';
-import { algorithmService } from '../services/apiClient';
+import { algorithmService, checkBackendHealth } from '../services/apiClient';
 import { motion } from 'framer-motion';
 import { List } from 'lucide-react';
 
 export const AlgorithmSelector = ({ onSelect, selectedId }) => {
   const { algorithms, setAlgorithms } = useAlgorithmStore();
+  const [backendUp, setBackendUp] = useState(true);
 
   useEffect(() => {
     const fetchAlgorithms = async () => {
       try {
+        const healthy = await checkBackendHealth();
+        setBackendUp(healthy);
         const data = await algorithmService.getAlgorithms();
         setAlgorithms(data);
       } catch (error) {
@@ -33,6 +36,12 @@ export const AlgorithmSelector = ({ onSelect, selectedId }) => {
         <List className="w-5 h-5 text-purple-400" />
         Library
       </h3>
+
+      {!backendUp && (
+        <div className="mb-4 p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-yellow-300 text-sm">
+          Backend unavailable — using local demo algorithms. Start the backend (port 5000) to enable full features.
+        </div>
+      )}
 
       <div className="space-y-6 max-h-[calc(100vh-300px)] overflow-y-auto pr-2 custom-scrollbar">
         {Object.entries(categories).map(([category, algos]) => (

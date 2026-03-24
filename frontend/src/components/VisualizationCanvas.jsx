@@ -13,7 +13,7 @@ const normalizeArray = (arr, maxValue = 100) => {
   return arr.map((val) => (val / max) * maxValue);
 };
 
-export const VisualizationCanvas = ({ state, type = 'sorting' }) => {
+export const VisualizationCanvas = ({ state, type = 'sorting', graphData }) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
 
@@ -44,8 +44,10 @@ export const VisualizationCanvas = ({ state, type = 'sorting' }) => {
 
     if (type === 'sorting' && state.array) {
       drawSortingVisualization(ctx, state, canvas);
+    } else if (type === 'graph' && graphData) {
+      drawGraphVisualization(ctx, state, canvas, graphData);
     }
-  }, [state, type]);
+  }, [state, type, graphData]);
 
   const drawSortingVisualization = (ctx, state, canvas) => {
     const arr = state.array;
@@ -109,6 +111,87 @@ export const VisualizationCanvas = ({ state, type = 'sorting' }) => {
     ctx.fillText(`Step: ${state.step || 0}`, 15, 20);
     ctx.fillStyle = '#e5e7eb'; // text-gray-200
     ctx.fillText(`Action: ${(state.action || 'Sorting').toUpperCase()}`, 15, 40);
+  };
+
+  const drawGraphVisualization = (ctx, state, canvas, graphData) => {
+    const { nodes, edges } = graphData;
+    if (!nodes || nodes.length === 0) return;
+
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = Math.min(canvas.width, canvas.height) * 0.3;
+    const nodeRadius = 20;
+
+    // Calculate node positions in circle
+    const nodePositions = {};
+    nodes.forEach((node, index) => {
+      const angle = (index / nodes.length) * 2 * Math.PI - Math.PI / 2;
+      nodePositions[node] = {
+        x: centerX + radius * Math.cos(angle),
+        y: centerY + radius * Math.sin(angle)
+      };
+    });
+
+    // Draw edges
+    edges.forEach(([src, dst, weight]) => {
+      const pos1 = nodePositions[src];
+      const pos2 = nodePositions[dst];
+      if (!pos1 || !pos2) return;
+
+      ctx.strokeStyle = '#374151'; // gray-700
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pos1.x, pos1.y);
+      ctx.lineTo(pos2.x, pos2.y);
+      ctx.stroke();
+
+      // Draw weight if available
+      if (weight !== undefined) {
+        const midX = (pos1.x + pos2.x) / 2;
+        const midY = (pos1.y + pos2.y) / 2;
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(weight.toString(), midX, midY - 5);
+      }
+    });
+
+    // Draw nodes
+    nodes.forEach((node) => {
+      const pos = nodePositions[node];
+      if (!pos) return;
+
+      let color = '#6b7280'; // gray-500
+      if (state?.current_node === node) color = '#f59e0b'; // amber
+      else if (state?.visited_nodes?.includes(node)) color = '#10b981'; // emerald
+      else if (state?.next_node === node) color = '#3b82f6'; // blue
+
+      // Draw node circle
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, nodeRadius, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Draw border
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Draw node label
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(node, pos.x, pos.y);
+    });
+
+    // Draw title and stats
+    ctx.fillStyle = '#9ca3af';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`Step: ${state.step || 0}`, 15, 20);
+    ctx.fillStyle = '#e5e7eb';
+    ctx.fillText(`Action: ${(state.action || 'Graph').toUpperCase()}`, 15, 40);
   };
 
   const adjustBrightness = (color, factor) => {
